@@ -112,16 +112,16 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1791512476,
-        "narHash": "sha256-gRe1QxNkNZ0mriIuQqS5RDCnuXNroHcNY0fJiLwGVmc=",
-        "ref": "refs/tags/0.18.0",
-        "rev": "a21b10fcbe6156b76ea96178d1941de5cb36137f",
+        "lastModified": 1793285666,
+        "narHash": "sha256-0MRMHabwVDRG52oLuAFnlPXKtSnuuTDy4ws2mXq1fjg=",
+        "ref": "refs/tags/0.18.4",
+        "rev": "76fd7ea207e287db504e28dd5cc44d690b417711",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/mangowm/mango.git"
       },
       "original": {
-        "ref": "refs/tags/0.18.0",
+        "ref": "refs/tags/0.18.4",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/mangowm/mango.git"
@@ -134,16 +134,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1789539144,
-        "narHash": "sha256-ot38vZg59h24Cv1OYRzF9ktEr115wm+5umCAycsNShA=",
-        "ref": "refs/tags/0.2.2",
-        "rev": "84f25a77706c31b49b865d08bc5429ca61115971",
+        "lastModified": 1793715851,
+        "narHash": "sha256-x+LD/qS6nLwd1wwfgw14hDPu0AjaopVsaLjS4KSolzg=",
+        "ref": "refs/tags/0.2.3",
+        "rev": "b9dbdf0912987cf12cff8bf7a73bead394a4c945",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/mangowm/mangobar.git"
       },
       "original": {
-        "ref": "refs/tags/0.2.2",
+        "ref": "refs/tags/0.2.3",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/mangowm/mangobar.git"

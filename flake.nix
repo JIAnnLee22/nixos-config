@@ -9,7 +9,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     mango = {
-      url = "git+https://github.com/mangowm/mango.git?shallow=1&ref=refs/tags/0.18.0";
+      url = "git+https://github.com/mangowm/mango.git?shallow=1&ref=refs/tags/0.18.4";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dwm = {
@@ -17,7 +17,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     mangobar = {
-      url = "git+https://github.com/mangowm/mangobar.git?shallow=1&ref=refs/tags/0.2.2";
+      url = "git+https://github.com/mangowm/mangobar.git?shallow=1&ref=refs/tags/0.2.3";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     kotlin_lsp = {
