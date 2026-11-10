@@ -97,6 +97,10 @@ image_bound      = [ 10000, 10000 ]
 suppress_preload = false
 
 [plugin]
+# GVFS is FUSE-backed: avoid downloading remote content just to identify MIME types.
+prepend_fetchers = [
+	{ url = "/run/user/*/gvfs/**", run = "noop", group = "mime", prio = "high" },
+]
 fetchers = [
 	# MIME-type
 	{ url = "*/",         run = "mime.dir",    prio = "high", group = "mime" },
@@ -124,6 +128,9 @@ spotters = [
 	# Fallback
 	{ url = "*", run = "file" },
 ]
+prepend_preloaders = [
+	{ url = "/run/user/*/gvfs/**", run = "noop" },
+]
 preloaders = [
 	# Image
 	{ mime = "image/{avif,hei?,jxl}", run = "magick" },
@@ -137,11 +144,12 @@ preloaders = [
 	{ mime = "font/*", run = "font" },
 	{ mime = "application/ms-opentype", run = "font" },
 ]
-# ouch 插件 - 归档文件预览
-[[plugin.prepend_previewers]]
-mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}"
-run  = "ouch"
-
+# Keep this array inside [plugin]; an [[...]] table would capture previewers below.
+prepend_previewers = [
+	# Block remote previews before MIME-based rules, including ouch.
+	{ url = "/run/user/*/gvfs/**", run = "noop" },
+	{ mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}", run = "ouch" },
+]
 previewers = [
 	{ url = "*/", run = "folder" },
 	# Code

@@ -132,6 +132,16 @@ keymap = [
 	{ on = [ "g", "<Space>" ], run = "cd --interactive", desc = "Jump interactively" },
 	{ on = [ "g", "f" ],       run = "follow",           desc = "Follow hovered symlink" },
 
+	# GVFS: network shares and removable devices (local plugin)
+	{ on = [ "M", "a" ], run = "plugin gvfs -- add-mount", desc = "GVFS: add connection" },
+	{ on = [ "M", "e" ], run = "plugin gvfs -- edit-mount", desc = "GVFS: edit connection" },
+	{ on = [ "M", "r" ], run = "plugin gvfs -- remove-mount", desc = "GVFS: remove connection" },
+	{ on = [ "M", "m" ], run = "plugin gvfs -- select-then-mount --jump", desc = "GVFS: mount and jump" },
+	{ on = [ "M", "u" ], run = "plugin gvfs -- select-then-unmount", desc = "GVFS: unmount" },
+	{ on = [ "M", "R" ], run = "plugin gvfs -- remount-current-cwd-device", desc = "GVFS: reconnect current device" },
+	{ on = [ "g", "m" ], run = "plugin gvfs -- jump-to-device", desc = "GVFS: jump to mounted device" },
+	{ on = [ "`", "`" ], run = "plugin gvfs -- jump-back-prev-cwd", desc = "GVFS: return to previous directory" },
+
 	# Tabs
 	{ on = [ "t", "t" ], run = "tab_create --current",     desc = "Create a new tab in CWD" },
 	{ on = [ "t", "r" ], run = "tab_rename --interactive", desc = "Rename current tab" },

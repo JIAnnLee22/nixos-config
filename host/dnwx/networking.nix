@@ -14,7 +14,7 @@
   networking.firewall = {
     enable = true;
     allowPing = true;
-    allowedTCPPorts = [ 12345 3389 ];
+    allowedTCPPorts = [ 8848 12345 3389 ];
     allowedUDPPorts = [ 12345 ];
   };
 }

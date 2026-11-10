@@ -7,8 +7,93 @@
 }:
 
 let
+  baseRepo = builtins.fromJSON (builtins.readFile "${inputs.nixpkgs}/pkgs/development/mobile/androidenv/repo.json");
+  aosp17SystemImage = {
+    archives = [
+      {
+        arch = "all";
+        os = "all";
+        sha1 = "8842a57a6b146423debb46c1496a9c0986aa1b9e";
+        size = 907680404;
+        url = "https://dl.google.com/android/repository/sys-img/android/x86_64-37.0_r06.zip";
+      }
+    ];
+    displayName = "Intel x86_64 Atom System Image";
+    last-available-day = 20676;
+    license = "android-sdk-license";
+    name = "system-image-37.0-default-x86_64";
+    path = "system-images/android-37.0/default/x86_64";
+    revision = "37.0-default-x86_64";
+    revision-details = {
+      "major:0" = "6";
+    };
+    type-details = {
+      "abi:4" = "x86_64";
+      "api-level:0" = "37.0";
+      "base-extension:2" = "true";
+      "element-attributes" = {
+        "xsi:type" = "ns12:sysImgDetailsType";
+      };
+      "extension-level:1" = "22";
+      "tag:3" = {
+        "display:1" = "Default Android System Image";
+        "id:0" = "default";
+      };
+    };
+  };
+  googlePlay17SystemImage = {
+    archives = [
+      {
+        arch = "all";
+        os = "all";
+        sha1 = "7ba53fe131fad2cfc3de2b88e32fde5c529fc9c7";
+        size = 2233472201;
+        url = "https://dl.google.com/android/repository/sys-img/google_apis_playstore/x86_64-37.0_r08.zip";
+      }
+    ];
+    displayName = "Google Play Intel x86_64 Atom System Image";
+    last-available-day = 20676;
+    license = "android-sdk-license";
+    name = "system-image-37.0-google_apis_playstore-x86_64";
+    path = "system-images/android-37.0/google_apis_playstore/x86_64";
+    revision = "37.0-google_apis_playstore-x86_64";
+    revision-details = {
+      "major:0" = "8";
+    };
+    type-details = {
+      "abi:4" = "x86_64";
+      "api-level:0" = "37.0";
+      "base-extension:2" = "true";
+      "element-attributes" = {
+        "xsi:type" = "ns12:sysImgDetailsType";
+      };
+      "extension-level:1" = "22";
+      "tag:3" = {
+        "display:1" = "Google Play";
+        "id:0" = "google_apis_playstore";
+      };
+      "vendor:2" = {
+        "display:1" = "Google Inc.";
+        "id:0" = "google";
+      };
+    };
+  };
+  androidRepo = baseRepo // {
+    images = {
+      "37.0" = {
+        default.x86_64 = aosp17SystemImage;
+        google_apis_playstore.x86_64 = googlePlay17SystemImage;
+      };
+      "37" = {
+        default.x86_64 = aosp17SystemImage;
+        google_apis_playstore.x86_64 = googlePlay17SystemImage;
+      };
+    };
+  };
+
   androidSdk = pkgs.androidenv.composeAndroidPackages {
-    # Android 开发所需的平台 SDK；仅使用真机，不打包模拟器、镜像或 SDK 源码。
+    repo = androidRepo;
+    # Android 开发所需的平台 SDK 与 AOSP 17 模拟器镜像。
     platformVersions = [
       "34"
       "35"
@@ -21,15 +106,34 @@ let
       "36.0.0"
       "37.0.0"
     ];
-    includeEmulator = false;
-    includeSystemImages = false;
+    includeEmulator = true;
+    includeSystemImages = true;
+    systemImageTypes = [
+      "default"
+      "google_apis_playstore"
+    ];
+    abiVersions = [ "x86_64" ];
     includeSources = false;
     # 保留 C/C++/JNI 开发工具链。
     includeNDK = true;
     includeCmake = true;
   };
   androidSdkRoot = "${androidSdk.androidsdk}/libexec/android-sdk";
-  androidStudioWithSdk = pkgs.android-studio.withSdk androidSdk.androidsdk;
+  androidStudioWithSdk =
+    (pkgs.android-studio.override {
+      # buildFHSEnv 默认只透传 /etc/static，不会透传自定义 /etc/android-sdk。
+      # 补齐稳定路径，否则 ~/Android/Sdk 在 IDE 及其模拟器进程中是断链。
+      buildFHSEnv =
+        args:
+        pkgs.buildFHSEnv (
+          args
+          // {
+            extraBwrapArgs = (args.extraBwrapArgs or [ ]) ++ [
+              "--symlink /etc/static/android-sdk /etc/android-sdk"
+            ];
+          }
+        );
+    }).withSdk androidSdk.androidsdk;
   androidStudioVmOptions = pkgs.writeText "android-studio.vmoptions" ''
     # SDK 由 Nix 完整提供；禁止首次启动向导再次尝试下载并写入只读的 Nix Store。
     -Ddisable.android.first.run=true
@@ -39,10 +143,53 @@ let
     paths = [ androidStudioWithSdk ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
+      # 模拟器内置 Qt 仅带 xcb 等后端，不支持桌面全局指定的 wayland。
+      # 只覆盖 IDE 及其子进程，避免模拟器因找不到平台插件而 SIGABRT。
       wrapProgram "$out/bin/android-studio" \
-        --set STUDIO_VM_OPTIONS ${androidStudioVmOptions}
+        --set STUDIO_VM_OPTIONS ${androidStudioVmOptions} \
+        --set QT_QPA_PLATFORM xcb
     '';
   };
+
+  aosp17Emulator = pkgs.writeShellScriptBin "aosp17-emulator" ''
+    export ANDROID_HOME="${androidSdkRoot}"
+    export ANDROID_SDK_ROOT="${androidSdkRoot}"
+    # 与 IDE 启动路径保持一致，不继承桌面强制的 Wayland Qt 后端。
+    export QT_QPA_PLATFORM=xcb
+    if ! "${androidSdk.emulator}/bin/emulator" -list-avds 2>/dev/null | grep -q "^aosp_17$"; then
+      echo "AVD 'aosp_17' not found. Creating virtual device with AOSP 17 (API 37.0)..."
+      "${androidSdk.androidsdk}/bin/avdmanager" create avd \
+        -n aosp_17 \
+        -k "system-images;android-37.0;default;x86_64" \
+        -d "pixel_9" \
+        --force
+      if [ -f "$HOME/.android/avd/aosp_17.avd/config.ini" ]; then
+        sed -i 's/hw.gpu.enabled=no/hw.gpu.enabled=yes/' "$HOME/.android/avd/aosp_17.avd/config.ini"
+        sed -i 's/hw.ramSize=2G/hw.ramSize=4096M/' "$HOME/.android/avd/aosp_17.avd/config.ini"
+      fi
+    fi
+    exec "${androidSdk.emulator}/bin/emulator" -avd aosp_17 "$@"
+  '';
+
+  googlePlay17Emulator = pkgs.writeShellScriptBin "googleplay17-emulator" ''
+    export ANDROID_HOME="${androidSdkRoot}"
+    export ANDROID_SDK_ROOT="${androidSdkRoot}"
+    # 与 IDE 启动路径保持一致，不继承桌面强制的 Wayland Qt 后端。
+    export QT_QPA_PLATFORM=xcb
+    if ! "${androidSdk.emulator}/bin/emulator" -list-avds 2>/dev/null | grep -q "^google_play_17$"; then
+      echo "AVD 'google_play_17' not found. Creating virtual device with Google Play Android 17 (API 37.0)..."
+      "${androidSdk.androidsdk}/bin/avdmanager" create avd \
+        -n google_play_17 \
+        -k "system-images;android-37.0;google_apis_playstore;x86_64" \
+        -d "pixel_9" \
+        --force
+      if [ -f "$HOME/.android/avd/google_play_17.avd/config.ini" ]; then
+        sed -i 's/hw.gpu.enabled=no/hw.gpu.enabled=yes/' "$HOME/.android/avd/google_play_17.avd/config.ini"
+        sed -i 's/hw.ramSize=2G/hw.ramSize=4096M/' "$HOME/.android/avd/google_play_17.avd/config.ini"
+      fi
+    fi
+    exec "${androidSdk.emulator}/bin/emulator" -avd google_play_17 "$@"
+  '';
 
   feishu = pkgs.feishu;
   feishuWayland = pkgs.symlinkJoin {
@@ -66,10 +213,13 @@ let
   };
 in
 {
-  # 让 Gradle、Neovim 等命令行工具复用 Android Studio 的声明式 SDK。
+  # 固化系统级标准路径，使外部工具与 IDE 永远能访问当前世代最新的完整 SDK。
+  environment.etc."android-sdk".source = androidSdkRoot;
+
+  # 让 Gradle、Neovim、Android Studio 等统一使用规范的稳定用户路径。
   environment.sessionVariables = {
-    ANDROID_HOME = androidSdkRoot;
-    ANDROID_SDK_ROOT = androidSdkRoot;
+    ANDROID_HOME = "/home/jiannlee22/Android/Sdk";
+    ANDROID_SDK_ROOT = "/home/jiannlee22/Android/Sdk";
   };
 
   environment.systemPackages = with pkgs; [
@@ -85,8 +235,11 @@ in
     x11_ssh_askpass
     vial
     androidStudio
-    # 暴露 adb、fastboot 等 platform-tools 命令。
-    androidSdk.platform-tools
+    # 暴露 adb、fastboot、avdmanager 等 SDK 工具与 Android 模拟器。
+    androidSdk.androidsdk
+    androidSdk.emulator
+    aosp17Emulator
+    googlePlay17Emulator
     scrcpy
     kitty
     motrix
