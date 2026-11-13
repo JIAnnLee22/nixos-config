@@ -98,6 +98,7 @@ let
       "34"
       "35"
       "36"
+      "36.1"
       "37"
     ];
     buildToolsVersions = [
@@ -113,7 +114,7 @@ let
       "google_apis_playstore"
     ];
     abiVersions = [ "x86_64" ];
-    includeSources = false;
+    includeSources = true;
     # 保留 C/C++/JNI 开发工具链。
     includeNDK = true;
     includeCmake = true;
