@@ -38,7 +38,7 @@
       # 保留 onmyoji 锁定的 nixpkgs，确保 Wine 与游戏运行环境闭包一致。
     };
     pi = {
-      url = "git+https://github.com/earendil-works/pi.git?shallow=1&ref=refs/tags/v1.1.0";
+      url = "git+https://github.com/earendil-works/pi.git?shallow=1&ref=refs/tags/v1.5.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
