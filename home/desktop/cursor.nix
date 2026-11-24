@@ -3,6 +3,7 @@
 
 {
   home.pointerCursor = {
+    enable = true;
     package = pkgs.oreo-cursors-plus;
     name = "oreo_white_cursors";
     size = 24;

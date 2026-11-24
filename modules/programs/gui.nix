@@ -225,7 +225,7 @@ in
 
   environment.systemPackages = with pkgs; [
     google-chrome
-    inputs.qq.packages.${pkgs.system}.default
+    inputs.qq.packages.${pkgs.stdenv.hostPlatform.system}.default
     (if config.programs.mango.enable or false then feishuWayland else feishu)
     mpv
     pcmanfm

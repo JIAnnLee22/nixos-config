@@ -1,4 +1,4 @@
-# ser 主机特定的网络配置（防火墙规则等）
+# dnwx 主机特定的网络配置（防火墙规则等）
 { ... }:
 
 {
@@ -11,10 +11,10 @@
     "net.ipv4.tcp_notsent_lowat" = 131072;
   };
 
+  # QEMU RDP (3389) 和 guide-image-service (8848) 由仓库外的配置启动。
+  # 不向外部接口放行这些端口，只保留本机回环访问；12345 当前未使用。
   networking.firewall = {
     enable = true;
     allowPing = true;
-    allowedTCPPorts = [ 8848 12345 3389 ];
-    allowedUDPPorts = [ 12345 ];
   };
 }

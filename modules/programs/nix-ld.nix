@@ -25,14 +25,14 @@
       mesa
       
       # X11 相关
-      xorg.libX11
-      xorg.libXext
-      xorg.libXi
-      xorg.libXrender
-      xorg.libXtst
-      xorg.libXrandr
-      xorg.libICE
-      xorg.libSM
+      libx11
+      libxext
+      libxi
+      libxrender
+      libxtst
+      libxrandr
+      libice
+      libsm
       
       # Wayland 相关
       wayland

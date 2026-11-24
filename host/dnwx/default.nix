@@ -30,6 +30,13 @@
     "noatime"
   ];
 
+  # /、/home 和 /nix 是同一 Btrfs 文件系统的子卷，只需从 / 巡检一次。
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+    fileSystems = [ "/" ];
+  };
+
   # SSD 定期 TRIM
   services.fstrim.enable = true;
 

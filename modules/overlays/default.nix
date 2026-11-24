@@ -4,11 +4,14 @@
   (final: prev: {
     pi-coding-agent =
       if inputs != null && inputs ? pi then
+        let
+          piPackage = inputs.pi.packages.${prev.stdenv.hostPlatform.system}.default;
+        in
         prev.symlinkJoin {
-          name = "pi-coding-agent-${inputs.pi.packages.${prev.system}.default.version}";
+          name = "pi-coding-agent-${piPackage.version}";
           pname = "pi-coding-agent";
-          version = inputs.pi.packages.${prev.system}.default.version;
-          paths = [ inputs.pi.packages.${prev.system}.default ];
+          inherit (piPackage) version;
+          paths = [ piPackage ];
           nativeBuildInputs = [ prev.makeBinaryWrapper ];
           postBuild = ''
             wrapProgram $out/bin/pi \

@@ -2,6 +2,6 @@
 
 {
   environment.systemPackages = [
-    inputs.onmyoji.packages.${pkgs.system}.default
+    inputs.onmyoji.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }
