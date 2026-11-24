@@ -291,16 +291,16 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1791595772,
-        "narHash": "sha256-yC10/y5K4KYtI58+8x1QdIOGg4U/SGj7ONGJOHz4CRQ=",
-        "ref": "refs/tags/v3.2.34-53644",
-        "rev": "ac0da8aa67def5b4a70728e6c818c2589ec10d6a",
-        "revCount": 3,
+        "lastModified": 1795506134,
+        "narHash": "sha256-F3eH+mYcVhc6ODmVA87ETcny690vKsD1cBILAdX7M/8=",
+        "ref": "refs/tags/v3.2.35-54395",
+        "rev": "60cc32f91fc005d06b8f2dcac819af979e9cfa5b",
+        "revCount": 4,
         "type": "git",
         "url": "ssh://git@github.com/JIAnnLee22/qq-nix.git"
       },
       "original": {
-        "ref": "refs/tags/v3.2.34-53644",
+        "ref": "refs/tags/v3.2.35-54395",
         "type": "git",
         "url": "ssh://git@github.com/JIAnnLee22/qq-nix.git"
       }
@@ -362,16 +362,16 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1789615210,
-        "narHash": "sha256-P+bo4WfVagbDmygPPVe36LV+paRRW6GrQUz7dYb5qZw=",
-        "ref": "refs/tags/v4.1.13.9",
-        "rev": "b03c46b118396b412f50ca9d23f1ff7dabe465ca",
-        "revCount": 6,
+        "lastModified": 1795506119,
+        "narHash": "sha256-7aJleoCHyzzopeS44adE2LCdOi0dt1dg0/yyxgTXfsw=",
+        "ref": "refs/tags/v4.1.13.29",
+        "rev": "4de1b6ce39aa41b46061e43424eaa883652a280a",
+        "revCount": 7,
         "type": "git",
         "url": "ssh://git@github.com/JIAnnLee22/wechat-nix.git"
       },
       "original": {
-        "ref": "refs/tags/v4.1.13.9",
+        "ref": "refs/tags/v4.1.13.29",
         "type": "git",
         "url": "ssh://git@github.com/JIAnnLee22/wechat-nix.git"
       }
