@@ -5,6 +5,7 @@
 	  enable = true;
 		theme = "catppuccin-mocha";
 		enableBashIntegration = true;
+		enableFishIntegration = true;
 		settings = {
 		  main = {
 			  font = "Maple Mono NL NF CN:size=14";

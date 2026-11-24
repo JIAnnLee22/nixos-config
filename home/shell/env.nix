@@ -21,5 +21,6 @@
     "${config.home.homeDirectory}/obs/obsgen/linux"
     "${config.home.homeDirectory}/.npm-global/bin"
     "${config.home.homeDirectory}/.bun/bin"
+    "${config.home.homeDirectory}/.local/share/JetBrains/Toolbox/scripts"
   ];
 }

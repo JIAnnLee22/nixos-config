@@ -1,19 +1,15 @@
-# Bash 配置
+# Bash 仅作为脚本、开发环境和工具的后备 Shell，不加载交互增强插件。
 { config, ... }:
 
 {
-  # Interactive non-login bash only reads ~/.bashrc; without it, hm-session-vars.sh
-  # (PATH, GOBIN, GOPATH from Home Manager) is never sourced — `go install` tools stay missing.
   programs.bash = {
     enable = true;
-    profileExtra = ''
-      export PATH="$PATH:${config.home.homeDirectory}/.local/share/JetBrains/Toolbox/scripts"
-    '';
-    # HM only puts hm-session-vars in ~/.profile; Kitty (and most terminals) start a
-    # non-login bash, which never reads ~/.profile — only this block runs (after $- check).
+    enableCompletion = true;
+    # Non-login Bash still needs the shared Home Manager environment.
+    # profileDirectory works for both NixOS and standalone Home Manager.
     initExtra = ''
-      if [[ -r "/etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh" ]]; then
-        . "/etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh"
+      if [[ -r "${config.home.profileDirectory}/etc/profile.d/hm-session-vars.sh" ]]; then
+        . "${config.home.profileDirectory}/etc/profile.d/hm-session-vars.sh"
       fi
     '';
   };
