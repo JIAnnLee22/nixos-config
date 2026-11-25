@@ -12,9 +12,14 @@
   };
 
   # QEMU RDP (3389) 和 guide-image-service (8848) 由仓库外的配置启动。
-  # 不向外部接口放行这些端口，只保留本机回环访问；12345 当前未使用。
+  # RDP 不对局域网开放；图像服务允许从 eno1 进入的私有 IPv4 网段访问。
   networking.firewall = {
     enable = true;
     allowPing = true;
+    extraCommands = ''
+      for subnet in 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16; do
+        iptables -w -A nixos-fw -i eno1 -s "$subnet" -p tcp --dport 8848 -j nixos-fw-accept
+      done
+    '';
   };
 }
