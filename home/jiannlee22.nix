@@ -43,7 +43,6 @@ in
     ./shell/env.nix
     ./nix.nix
     ./shell/bash.nix
-    ./shell/fish.nix
 
     # 桌面配置
     ./desktop/cursor.nix

@@ -14,6 +14,7 @@
     unrar
     zellij
     ripgrep
+    fd
 		libnotify
   ];
 
