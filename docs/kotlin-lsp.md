@@ -33,3 +33,4 @@ KOTLIN_LSP_CMD="$lsp/bin/kotlin-lsp" \
 - Java 缓冲区用 `:JavaLspInfo` 检查 jdtls 的 Gradle 根和补全能力。jdtls 运行需要 Java 21+；`JAVA_HOME` 也影响 Gradle 导入。是否能解析 Android 项目依赖取决于 Gradle/AGP 的导入结果。
 - Android/AGP 导入仍可能因上游版本组合、缺少依赖或 variant 产物失败。可先在项目根构建对应 variant（例如 `./gradlew :app:assembleDebug`），再重启语言服务。
 - `:AndroidInfo` 检查 `compileSdk` 与源码目录；`:AndroidSdk android.view.View` 不依赖 Gradle/LSP，可单独验证平台源码。
+- 若日志出现 `generateDebugAndroidTestBuildConfig ... before task ... has completed`，是 [LSP-2546](https://youtrack.jetbrains.com/issue/LSP-2546) 的 Android Gradle 导入问题。本机 `~/.gradle/init.d/autotouch-kotlin-lsp.gradle` 仅在 Kotlin LSP 导入指定的 AutoTouch `:app` 时关闭 `androidTest` variant；常规构建、CI 和应用代码不变。上游修复后可移除该本地脚本。
