@@ -112,16 +112,16 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1795699415,
-        "narHash": "sha256-VtKyFRD7kN0Q5n+qrwPB6ttOoUTIG/yHdOUGp0gGw20=",
-        "ref": "refs/tags/0.19.2",
-        "rev": "cc9571fd9fd6b21ef5e605565959a0e88467e15e",
+        "lastModified": 1796130763,
+        "narHash": "sha256-HTKpYvD6VbtUcQqnUbwNydZqLdMGtod0Jmw9owsstak=",
+        "ref": "refs/tags/0.19.8",
+        "rev": "2b5d13fa615ad3ce1a2e22a47a309118a3dc57ac",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/mangowm/mango.git"
       },
       "original": {
-        "ref": "refs/tags/0.19.2",
+        "ref": "refs/tags/0.19.8",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/mangowm/mango.git"
@@ -250,11 +250,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1791887822,
-        "narHash": "sha256-scfm9HpRUhWRdXYx5v1lf7N76qZYP1FXrC935BdGDEA=",
+        "lastModified": 1796353128,
+        "narHash": "sha256-fAjYPUBxwh7jmb/faake8Yu/+mgZL7nenpwrZAdKGFw=",
         "ref": "refs/heads/master",
-        "rev": "3061f443a1edcdf6ca0f05d8bc98a06875c6bd18",
-        "revCount": 9,
+        "rev": "3ab684d887a7a79f46cee8a22c70747937a2e4d9",
+        "revCount": 11,
         "type": "git",
         "url": "https://github.com/JIAnnLee22/onmyoji.flake.git"
       },

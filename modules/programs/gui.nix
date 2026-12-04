@@ -93,8 +93,11 @@ let
 
   androidSdk = pkgs.androidenv.composeAndroidPackages {
     repo = androidRepo;
+    # 22.0 内含 Google Android CLI（android），与其他工具共用同一套 SDK。
+    cmdLineToolsVersion = "22.0";
     # Android 开发所需的平台 SDK 与 AOSP 17 模拟器镜像。
     platformVersions = [
+      "33"
       "34"
       "35"
       "36"
@@ -102,6 +105,7 @@ let
       "37"
     ];
     buildToolsVersions = [
+      "30.0.3"
       "34.0.0"
       "35.0.0"
       "36.0.0"
@@ -120,8 +124,26 @@ let
     includeCmake = true;
   };
   androidSdkRoot = "${androidSdk.androidsdk}/libexec/android-sdk";
+  # 固定 IDE 的稳定版，不为此更新整套 nixpkgs；上游追平后直接使用其软件包。
+  androidStudioVersion = "2026.2.2.11"; # Rabbit 2 Patch 3
+  androidStudioPackage =
+    if pkgs.lib.versionOlder pkgs.android-studio.version androidStudioVersion then
+      pkgs.callPackage (import "${inputs.nixpkgs}/pkgs/applications/editors/android-studio/linux.nix" {
+        inherit (pkgs.android-studio) meta pname;
+        channel = "stable";
+        version = androidStudioVersion;
+        sources.x86_64-linux = {
+          url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/${androidStudioVersion}/android-studio-rabbit2-patch3-linux.tar.gz";
+          sha256Hash = "sha256-HHzPbbsKxjduOxXlNglvGHhiG0tVhtgeIlEM2DXxQ40=";
+        };
+      }) {
+        fontsConf = pkgs.makeFontsConf { fontDirectories = [ ]; };
+        tiling_wm = false;
+      }
+    else
+      pkgs.android-studio;
   androidStudioWithSdk =
-    (pkgs.android-studio.override {
+    (androidStudioPackage.override {
       # buildFHSEnv 默认只透传 /etc/static，不会透传自定义 /etc/android-sdk。
       # 补齐稳定路径，否则 ~/Android/Sdk 在 IDE 及其模拟器进程中是断链。
       buildFHSEnv =
@@ -140,7 +162,7 @@ let
     -Ddisable.android.first.run=true
   '';
   androidStudio = pkgs.symlinkJoin {
-    name = "android-studio-with-sdk-${pkgs.android-studio.version}";
+    name = "android-studio-with-sdk-${androidStudioPackage.version}";
     paths = [ androidStudioWithSdk ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
@@ -236,7 +258,7 @@ in
     x11_ssh_askpass
     vial
     androidStudio
-    # 暴露 adb、fastboot、avdmanager 等 SDK 工具与 Android 模拟器。
+    # 暴露 android、adb、fastboot、avdmanager 等 SDK 工具与 Android 模拟器。
     androidSdk.androidsdk
     androidSdk.emulator
     aosp17Emulator
