@@ -1,5 +1,27 @@
 {
   "nodes": {
+    "droidloom": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796400457,
+        "narHash": "sha256-ddptdfGALnH3t89tg2bBAzTePIsTetOeokbCN/VNlWM=",
+        "ref": "nixos",
+        "rev": "89170b5522e4ed60b5fd666bdac4e86186938612",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/denialwm/droidloom.git"
+      },
+      "original": {
+        "ref": "nixos",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/denialwm/droidloom.git"
+      }
+    },
     "dwm": {
       "inputs": {
         "nixpkgs": [
@@ -112,16 +134,16 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1796130763,
-        "narHash": "sha256-HTKpYvD6VbtUcQqnUbwNydZqLdMGtod0Jmw9owsstak=",
-        "ref": "refs/tags/0.19.8",
-        "rev": "2b5d13fa615ad3ce1a2e22a47a309118a3dc57ac",
+        "lastModified": 1796515469,
+        "narHash": "sha256-Y+xL1mD/sYrJlffYcdZeRAil5ZbonlYRYyn0S6ZEwr0=",
+        "ref": "refs/tags/0.19.11",
+        "rev": "b6b19241a0821e63fad47ba2d20cb24fa6da942b",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/mangowm/mango.git"
       },
       "original": {
-        "ref": "refs/tags/0.19.8",
+        "ref": "refs/tags/0.19.11",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/mangowm/mango.git"
@@ -307,6 +329,7 @@
     },
     "root": {
       "inputs": {
+        "droidloom": "droidloom",
         "dwm": "dwm",
         "home-manager": "home-manager",
         "kotlin_lsp": "kotlin_lsp",

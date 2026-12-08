@@ -9,7 +9,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     mango = {
-      url = "git+https://github.com/mangowm/mango.git?shallow=1&ref=refs/tags/0.19.8";
+      url = "git+https://github.com/mangowm/mango.git?shallow=1&ref=refs/tags/0.19.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dwm = {
@@ -39,6 +39,12 @@
     };
     pi = {
       url = "git+https://github.com/earendil-works/pi.git?shallow=1&ref=refs/tags/v1.5.2";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Droidloom 的 nixos 分支；模块内的 callPackage 使用本仓库的 pkgs，
+    # 因此 follows 掉它自带的 nixos-26.05，避免 lock 里多锁一份 nixpkgs。
+    droidloom = {
+      url = "git+https://github.com/denialwm/droidloom.git?shallow=1&ref=nixos";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -118,6 +124,7 @@
           ./modules/programs/nix-ld.nix
           ./modules/programs/clash.nix
           ./modules/programs/foot.nix
+          ./modules/programs/droidloom.nix
 
           # 硬件服务
           ./modules/audio.nix

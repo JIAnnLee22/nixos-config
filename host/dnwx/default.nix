@@ -12,6 +12,9 @@
 
   boot.kernelPackages = pkgs.linuxPackages_zen;
 
+  # 台式机固定高性能 CPU 调频策略，降低 Droidloom ARM64 动态翻译（Berberis/Teto）抖动
+  powerManagement.cpuFreqGovernor = "performance";
+
   # Hibernate 休眠唤醒设备（swap 分区 UUID）
   # 设置后 NixOS 会自动向内核启动参数添加 resume=/dev/disk/by-uuid/... 并配置 initrd 镜像恢复
   boot.resumeDevice = "/dev/disk/by-uuid/416d1bcb-d787-44a3-8ae8-5bfe22200be1";
