@@ -9,7 +9,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     mango = {
-      url = "git+https://github.com/mangowm/mango.git?shallow=1&ref=refs/tags/0.19.11";
+      url = "git+https://github.com/mangowm/mango.git?shallow=1&ref=refs/tags/0.19.14";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dwm = {
@@ -38,13 +38,13 @@
       # 保留 onmyoji 锁定的 nixpkgs，确保 Wine 与游戏运行环境闭包一致。
     };
     pi = {
-      url = "git+https://github.com/earendil-works/pi.git?shallow=1&ref=refs/tags/v1.5.2";
+      url = "git+https://github.com/earendil-works/pi.git?shallow=1&ref=refs/tags/v1.9.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Droidloom 的 nixos 分支；模块内的 callPackage 使用本仓库的 pkgs，
-    # 因此 follows 掉它自带的 nixos-26.05，避免 lock 里多锁一份 nixpkgs。
+    # 正式 tag v0.1.0-64 不含 Nix 打包文件，固定到 nixos 分支中对应的发布提交。
+    # 模块内的 callPackage 使用本仓库的 pkgs，避免 lock 里多锁一份 nixpkgs。
     droidloom = {
-      url = "git+https://github.com/denialwm/droidloom.git?shallow=1&ref=nixos";
+      url = "git+https://github.com/denialwm/droidloom.git?shallow=1&ref=nixos&rev=fe43f2d28e834821417b2ad1f9d8c97db782df52";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

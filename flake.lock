@@ -7,16 +7,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1796400457,
-        "narHash": "sha256-ddptdfGALnH3t89tg2bBAzTePIsTetOeokbCN/VNlWM=",
+        "lastModified": 1796865698,
+        "narHash": "sha256-4UUyaGoYYPrCeFFMjtkbdUqDnfS7ougA9hW6cBOMw7s=",
         "ref": "nixos",
-        "rev": "89170b5522e4ed60b5fd666bdac4e86186938612",
+        "rev": "fe43f2d28e834821417b2ad1f9d8c97db782df52",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/denialwm/droidloom.git"
       },
       "original": {
         "ref": "nixos",
+        "rev": "fe43f2d28e834821417b2ad1f9d8c97db782df52",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/denialwm/droidloom.git"
@@ -134,16 +135,16 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1796515469,
-        "narHash": "sha256-Y+xL1mD/sYrJlffYcdZeRAil5ZbonlYRYyn0S6ZEwr0=",
-        "ref": "refs/tags/0.19.11",
-        "rev": "b6b19241a0821e63fad47ba2d20cb24fa6da942b",
+        "lastModified": 1796888227,
+        "narHash": "sha256-QYNg+IH8UQf3bPBHB3GEcwYNhNCkaMoMn245D9kuUUA=",
+        "ref": "refs/tags/0.19.14",
+        "rev": "35f232827bffc742786c8e845299112491d5b58e",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/mangowm/mango.git"
       },
       "original": {
-        "ref": "refs/tags/0.19.11",
+        "ref": "refs/tags/0.19.14",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/mangowm/mango.git"
@@ -293,16 +294,16 @@
         "nixpkgs-darwin-x64": "nixpkgs-darwin-x64"
       },
       "locked": {
-        "lastModified": 1794312108,
-        "narHash": "sha256-E0fE/YR26iK4R0pg0gIE3Bby0nNBTklpYUybMaOWgWg=",
-        "ref": "refs/tags/v1.5.2",
-        "rev": "b4afdddf44e059c67ccf5097e5317d913521b470",
+        "lastModified": 1796937567,
+        "narHash": "sha256-gKpnoHJ4TDtOwjLmaLDsO06F68MnbbPQ3vbwvvHfZU4=",
+        "ref": "refs/tags/v1.9.1",
+        "rev": "85d8aa1104042064da11f68c1f77cbd931dbb769",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/earendil-works/pi.git"
       },
       "original": {
-        "ref": "refs/tags/v1.5.2",
+        "ref": "refs/tags/v1.9.1",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/earendil-works/pi.git"

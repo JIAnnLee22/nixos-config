@@ -1,6 +1,6 @@
 { inputs ? null }:
 [
-  # Pi 固定上游发布版本 (1.5.2)
+  # Pi 使用 flake.nix 固定的上游发布版本。
   (final: prev: {
     pi-coding-agent =
       if inputs != null && inputs ? pi then
