@@ -135,16 +135,16 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1796888227,
-        "narHash": "sha256-QYNg+IH8UQf3bPBHB3GEcwYNhNCkaMoMn245D9kuUUA=",
-        "ref": "refs/tags/0.19.14",
-        "rev": "35f232827bffc742786c8e845299112491d5b58e",
+        "lastModified": 1797135863,
+        "narHash": "sha256-ldOlUVZS+m0eTVE4C8pgC3Nu0NAruSd4QRisQ12FxZk=",
+        "ref": "refs/tags/0.19.15",
+        "rev": "ab8446d94bd64960a7b5f991c01e11e1869bd353",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/mangowm/mango.git"
       },
       "original": {
-        "ref": "refs/tags/0.19.14",
+        "ref": "refs/tags/0.19.15",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/mangowm/mango.git"

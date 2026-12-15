@@ -9,7 +9,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     mango = {
-      url = "git+https://github.com/mangowm/mango.git?shallow=1&ref=refs/tags/0.19.14";
+      url = "git+https://github.com/mangowm/mango.git?shallow=1&ref=refs/tags/0.19.15";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dwm = {
@@ -67,6 +67,8 @@
       };
     in
     {
+      packages.${system}.kotlin-toolchain = pkgs.callPackage ./packages/kotlin-toolchain.nix { };
+
       # Standalone: `home-manager switch --flake ~/nixos-config#jiannlee22`
       # (`-c` is --specialisation, not a config path.)
       homeConfigurations.jiannlee22 = home-manager.lib.homeManagerConfiguration {

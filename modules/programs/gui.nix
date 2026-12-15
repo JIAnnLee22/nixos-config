@@ -119,8 +119,12 @@ let
     ];
     abiVersions = [ "x86_64" ];
     includeSources = true;
-    # 保留 C/C++/JNI 开发工具链。
+    # 保留默认 NDK，同时为旧项目提供 r21b。
     includeNDK = true;
+    ndkVersions = [
+      "latest"
+      "21.1.6352462"
+    ];
     includeCmake = true;
   };
   androidSdkRoot = "${androidSdk.androidsdk}/libexec/android-sdk";

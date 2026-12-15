@@ -36,7 +36,10 @@ in
   home.homeDirectory = "/home/jiannlee22";
   home.stateVersion = "25.11";
 
-  home.packages = [ (if mangoEnabled then wechatWayland else wechat) ];
+  home.packages = [
+    (if mangoEnabled then wechatWayland else wechat)
+    inputs.self.packages.${system}.kotlin-toolchain
+  ];
 
   imports = [
     # Shell 配置
