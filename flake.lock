@@ -7,17 +7,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1796865698,
-        "narHash": "sha256-4UUyaGoYYPrCeFFMjtkbdUqDnfS7ougA9hW6cBOMw7s=",
+        "lastModified": 1797872170,
+        "narHash": "sha256-jw+o0Coqu49Z7XiYtgB6hoKS9vav+5+WvuwoVZK2zpU=",
         "ref": "nixos",
-        "rev": "fe43f2d28e834821417b2ad1f9d8c97db782df52",
+        "rev": "43daa57ef19274af6378f6997f84e4bc79dc7db6",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/denialwm/droidloom.git"
       },
       "original": {
         "ref": "nixos",
-        "rev": "fe43f2d28e834821417b2ad1f9d8c97db782df52",
+        "rev": "43daa57ef19274af6378f6997f84e4bc79dc7db6",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/denialwm/droidloom.git"

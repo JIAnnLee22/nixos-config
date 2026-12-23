@@ -129,7 +129,7 @@ let
   };
   androidSdkRoot = "${androidSdk.androidsdk}/libexec/android-sdk";
   # 固定 IDE 的稳定版，不为此更新整套 nixpkgs；上游追平后直接使用其软件包。
-  androidStudioVersion = "2026.2.2.11"; # Rabbit 2 Patch 3
+  androidStudioVersion = "2026.2.3.6"; # Rabbit 3
   androidStudioPackage =
     if pkgs.lib.versionOlder pkgs.android-studio.version androidStudioVersion then
       pkgs.callPackage (import "${inputs.nixpkgs}/pkgs/applications/editors/android-studio/linux.nix" {
@@ -137,8 +137,8 @@ let
         channel = "stable";
         version = androidStudioVersion;
         sources.x86_64-linux = {
-          url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/${androidStudioVersion}/android-studio-rabbit2-patch3-linux.tar.gz";
-          sha256Hash = "sha256-HHzPbbsKxjduOxXlNglvGHhiG0tVhtgeIlEM2DXxQ40=";
+          url = "https://edgedl.me.gvt1.com/edgedl/android/studio/ide-zips/${androidStudioVersion}/android-studio-rabbit3-linux.tar.gz";
+          sha256Hash = "sha256-v4Nc7863yqo4Zm2JtntrJQLNdeM/DX4cOaM7XzSfCIk=";
         };
       }) {
         fontsConf = pkgs.makeFontsConf { fontDirectories = [ ]; };
@@ -164,15 +164,26 @@ let
   androidStudioVmOptions = pkgs.writeText "android-studio.vmoptions" ''
     # SDK 由 Nix 完整提供；禁止首次启动向导再次尝试下载并写入只读的 Nix Store。
     -Ddisable.android.first.run=true
+    # 默认 2G 堆在大型项目中频繁 GC，导致 CPU 负载飙升；
+    # 当前机器有 62G 内存，直接固定 24G 堆，避免堆扩缩容与 GC 抖动。
+    -Xms24g
+    -Xmx24g
   '';
+  androidStudioJdkTableSync = pkgs.callPackage ../../packages/android-studio-jdk-table.nix { };
+  androidStudioLegacy = import ../../packages/android-studio-legacy.nix {
+    inherit pkgs;
+    sdkRoot = "/home/jiannlee22/Android/Sdk";
+  };
   androidStudio = pkgs.symlinkJoin {
     name = "android-studio-with-sdk-${androidStudioPackage.version}";
     paths = [ androidStudioWithSdk ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
+      # 启动前校正 jdk.table.xml：覆盖上次 IDE 退出时写回旧 store 路径的情况。
       # 模拟器内置 Qt 仅带 xcb 等后端，不支持桌面全局指定的 wayland。
       # 只覆盖 IDE 及其子进程，避免模拟器因找不到平台插件而 SIGABRT。
       wrapProgram "$out/bin/android-studio" \
+        --run "${androidStudioJdkTableSync}/bin/android-studio-jdk-table-sync || true" \
         --set STUDIO_VM_OPTIONS ${androidStudioVmOptions} \
         --set QT_QPA_PLATFORM xcb
     '';
@@ -262,6 +273,8 @@ in
     x11_ssh_askpass
     vial
     androidStudio
+    # Android Studio 4.1.3：供仍使用 AGP 4.1.3 / Gradle 6.5 的旧项目使用。
+    androidStudioLegacy
     # 暴露 android、adb、fastboot、avdmanager 等 SDK 工具与 Android 模拟器。
     androidSdk.androidsdk
     androidSdk.emulator

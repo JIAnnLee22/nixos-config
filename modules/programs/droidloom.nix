@@ -20,11 +20,6 @@ let
         postInstall = ''
           ${old.postInstall or ""}
 
-          # 上游 package.nix 将 /usr/bin/ 批量替换为 $out/bin/，把 /usr/bin/env 误改成了不存在的
-          # $out/bin/env，导致 droidloomd.service 的 ExecStartPre (before-start) 无法执行。
-          substituteInPlace $out/lib/systemd/system/droidloomd.service \
-            --replace-fail "$out/bin/env " "${pkgs.coreutils}/bin/env "
-
           # Droidloom 的 Android 17 镜像仅构建 64 位用户态，/system/lib 下无 libc.so。
           # 网易易盾等加固壳（如《阴阳师》StubApp / da1vikvn）硬编码读取 /system/lib/libc.so
           # 的 ELF 头（EI_CLASS=ELFCLASS32=1、e_machine=EM_386=3）来识别 x86 宿主；缺失时会误判为

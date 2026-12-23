@@ -41,10 +41,10 @@
       url = "git+https://github.com/earendil-works/pi.git?shallow=1&ref=refs/tags/v1.9.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # 正式 tag v0.1.0-64 不含 Nix 打包文件，固定到 nixos 分支中对应的发布提交。
+    # 正式 tag v0.1.0-69 不含 Nix 打包文件，固定到 nixos 分支中对应的发布提交。
     # 模块内的 callPackage 使用本仓库的 pkgs，避免 lock 里多锁一份 nixpkgs。
     droidloom = {
-      url = "git+https://github.com/denialwm/droidloom.git?shallow=1&ref=nixos&rev=fe43f2d28e834821417b2ad1f9d8c97db782df52";
+      url = "git+https://github.com/denialwm/droidloom.git?shallow=1&ref=nixos&rev=43daa57ef19274af6378f6997f84e4bc79dc7db6";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

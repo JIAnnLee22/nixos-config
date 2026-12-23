@@ -24,6 +24,6 @@ nix flake update dwm
 ```
 
 ## Mango 空闲熄屏与锁屏
-Mango 登录后自动启动 `swayidle`：空闲 10 分钟通过 `wlopm` 关闭所有屏幕，空闲 30 分钟执行 `swaylock -f` 锁屏。两个时间均从最后一次键鼠操作计时，不是熄屏后再等待 30 分钟。键鼠操作恢复显示，已锁屏则需解锁；不自动休眠，也不禁用显示器输出、改变窗口布局。
-- 在 `dotfile/mango/autostart.conf` 的 `swayidle` 命令中修改 `timeout 600`（熄屏）和 `timeout 1800`（锁屏），单位为秒。
-- 首次添加需重建以安装 `swayidle` / `wlopm`，随后退出并重新登录 Mango。以后调整时间也需重新登录（`exec_once` 不随配置重载重新执行）。
+Mango 登录后自动启动 `swayidle`：空闲 5 分钟通过 `dotfile/mango/screen-power.sh` 调用 Mango IPC（`mmsg dispatch sleep_monitor` / `wakeup_monitor`）关闭所有屏幕，空闲 10 分钟执行 `swaylock -f` 锁屏。两个时间均从最后一次键鼠操作计时，不是熄屏后再等待 10 分钟。键鼠操作恢复显示，已锁屏则需解锁；不自动休眠，也不禁用显示器输出、改变窗口布局。先手动锁屏再空闲同样会熄屏，按键先亮屏再解锁。
+- 在 `dotfile/mango/autostart.conf` 的 `swayidle` 命令中修改 `timeout 300`（熄屏）和 `timeout 600`（锁屏），单位为秒。
+- 关屏使用 Mango IPC 而非 `wlopm`，避免与长期占用 `wlr-output-power-management` 的 `droidloom-wayland` 冲突；`swayidle` 不加 `-w`，否则 `swaylock` 运行期间无法响应恢复亮屏。首次添加需重建以安装 `swayidle`，随后退出并重新登录 Mango。以后调整时间也需重新登录（`exec_once` 不随配置重载重新执行）。
