@@ -91,10 +91,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1791642191,
-        "narHash": "sha256-0bK0A59rVUn1SRZzo4cNi4VSqAe7vR1gL2/MZl53Frw=",
+        "lastModified": 1797947730,
+        "narHash": "sha256-k43TF/UcOVGea9bDjoanhevvhwjc2xe+JACCdN8cMys=",
         "ref": "master",
-        "rev": "c58f54c733a7894d84fa2fdff26cc12088c4b78c",
+        "rev": "2bceff1495c3d01fd16f646361c7916b4c1a577c",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/nix-community/home-manager.git"
@@ -135,16 +135,16 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1797135863,
-        "narHash": "sha256-ldOlUVZS+m0eTVE4C8pgC3Nu0NAruSd4QRisQ12FxZk=",
-        "ref": "refs/tags/0.19.15",
-        "rev": "ab8446d94bd64960a7b5f991c01e11e1869bd353",
+        "lastModified": 1797772090,
+        "narHash": "sha256-D5jn3OvetyLiHGm/lX6FsqNc6LODPWmyqxs0Xw0X3p8=",
+        "ref": "refs/tags/0.19.19",
+        "rev": "e9579f447d7816c9b7056f6c5e3c929684c112f9",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/mangowm/mango.git"
       },
       "original": {
-        "ref": "refs/tags/0.19.15",
+        "ref": "refs/tags/0.19.19",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/mangowm/mango.git"
@@ -174,10 +174,10 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1791734076,
-        "narHash": "sha256-i5qk1kLiit98rRbh1AXmWBNT9QXC/y4l5Wk/u5EdpDQ=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "ref": "nixos-unstable",
-        "rev": "7fd4004d0511991fff3a0524856a9be09e28c5f0",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/NixOS/nixpkgs.git"
@@ -273,11 +273,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796353128,
-        "narHash": "sha256-fAjYPUBxwh7jmb/faake8Yu/+mgZL7nenpwrZAdKGFw=",
+        "lastModified": 1796353305,
+        "narHash": "sha256-xqsKRNsEDY8eoROEEHPLXeixWao9Pkz2Y4I5OzbrUj0=",
         "ref": "refs/heads/master",
-        "rev": "3ab684d887a7a79f46cee8a22c70747937a2e4d9",
-        "revCount": 11,
+        "rev": "f82e95f8e58878a1a6024c8cc07d53b2fc3aceef",
+        "revCount": 12,
         "type": "git",
         "url": "https://github.com/JIAnnLee22/onmyoji.flake.git"
       },
@@ -294,16 +294,16 @@
         "nixpkgs-darwin-x64": "nixpkgs-darwin-x64"
       },
       "locked": {
-        "lastModified": 1796937567,
-        "narHash": "sha256-gKpnoHJ4TDtOwjLmaLDsO06F68MnbbPQ3vbwvvHfZU4=",
-        "ref": "refs/tags/v1.9.1",
-        "rev": "85d8aa1104042064da11f68c1f77cbd931dbb769",
+        "lastModified": 1797890021,
+        "narHash": "sha256-htWwfnQgGX3WbuRxqBDYPD3X9VSeMemYZ+b0G5VkE2g=",
+        "ref": "refs/tags/v1.11.0",
+        "rev": "968e93846beaa5c881d32ed95dd8b7be072e323f",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/earendil-works/pi.git"
       },
       "original": {
-        "ref": "refs/tags/v1.9.1",
+        "ref": "refs/tags/v1.11.0",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/earendil-works/pi.git"

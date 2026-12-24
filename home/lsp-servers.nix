@@ -2,10 +2,10 @@
 let
   # Pin an official standalone build; retain the input's NixOS/JBR packaging.
   kotlin_lsp = inputs.kotlin_lsp.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
-    version = "271.2085.0";
+    version = "271.3588.0";
     src = pkgs.fetchurl {
-      url = "https://download.jetbrains.com/language-server/kotlin-server/271.2085.0/kotlin-server-271.2085.0.tar.gz";
-      hash = "sha256-45jnmQJ/QXSeoz+qV0cDB9E9QPkQlhhYx+MK29d4rgg=";
+      url = "https://download.jetbrains.com/language-server/kotlin-server/271.3588.0/kotlin-server-271.3588.0.tar.gz";
+      hash = "sha256-AjLPlZ/1nhOMfOLoZlAYykYiytEIjWOqcn5bT2znNxc=";
     };
     postInstall = (old.postInstall or "") + ''
       test -x "$out/bin/intellij-server"

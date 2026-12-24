@@ -9,7 +9,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     mango = {
-      url = "git+https://github.com/mangowm/mango.git?shallow=1&ref=refs/tags/0.19.15";
+      url = "git+https://github.com/mangowm/mango.git?shallow=1&ref=refs/tags/0.19.19";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dwm = {
@@ -38,7 +38,7 @@
       # 保留 onmyoji 锁定的 nixpkgs，确保 Wine 与游戏运行环境闭包一致。
     };
     pi = {
-      url = "git+https://github.com/earendil-works/pi.git?shallow=1&ref=refs/tags/v1.9.1";
+      url = "git+https://github.com/earendil-works/pi.git?shallow=1&ref=refs/tags/v1.11.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # 正式 tag v0.1.0-69 不含 Nix 打包文件，固定到 nixos 分支中对应的发布提交。
