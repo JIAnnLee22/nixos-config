@@ -13,9 +13,10 @@
     unzip
     unrar
     zellij
+    tmux
     ripgrep
     fd
-		libnotify
+    libnotify
   ];
 
   programs.bash.enable = true;
